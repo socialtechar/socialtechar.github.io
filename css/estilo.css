@@ -58,10 +58,10 @@ h1{font-size:clamp(2.7rem,5.1vw,6rem);line-height:.94}h1 strong{color:#fff;margi
 .gota-clon{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:none}.sin-lente .gota-clon{display:block}
 .gota-clon .pared{inset:auto;transform-origin:0 0}
 @media(max-width:899px){
- .inicio{align-items:flex-start;padding-top:96px;padding-bottom:0;min-height:max(100svh,780px)}.inicio .boton{padding:0 21px}
- .simbolo{right:50%;translate:53% 0;bottom:-1%;height:min(calc(100% - 462px),102vw)}
- .portada-tobi{right:50%;translate:50% 0;height:min(calc(100% - 480px),118vw)}
- .inicio-texto{width:100%}.gota{--d:158px}h1{font-size:clamp(2.5rem,11.6vw,4.6rem)}.inicio-texto p{margin:18px 0 20px;font-size:1.0625rem}
+ .inicio{align-items:flex-start;padding-top:96px;padding-bottom:0;min-height:max(100svh,calc(var(--texto,455px) + 325px))}.inicio .boton{padding:0 21px}
+ .simbolo{right:50%;translate:53% 0;bottom:-1%;height:min(calc(100% - var(--texto,455px) - 8px),102vw)}
+ .portada-tobi{right:50%;translate:50% 0;height:min(calc(100% - var(--texto,455px) - 20px),118vw)}
+ .inicio-texto{width:100%}.gota{--d:158px}h1{font-size:clamp(2.1rem,11.1vw,3.9rem)}.inicio-texto p{margin:18px 0 20px;font-size:1.0625rem}
  .marca{left:14px;top:14px;background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);padding:11px 17px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.8),0 8px 22px rgb(70 15 0/.22)}.marca img{width:112px}.suena::after,.contacto::after{content:"";position:absolute;left:0;right:0;background:linear-gradient(transparent,#000 78%)}.suena::after{top:calc(80px + 52vw);height:92vw}.contacto::after{top:52vw;height:92vw;background:linear-gradient(transparent,#000 66%)}
 }
 
@@ -164,6 +164,7 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:16px 40px;jus
  .contacto{padding-top:76vw}.contacto-tobi{top:14px;right:-8vw;width:88vw}.contacto::after{top:40vw;height:76vw}
  #consulta{margin-top:28px;gap:14px}.links{margin-top:32px}.avisos{padding-bottom:var(--alto)}
 }
+@media(max-width:380px){.nivel input{width:110px}.inicio .boton{padding:0 15px;font-size:1rem}.inicio .acciones{gap:8px}h2{font-size:2.15rem}.cajas h3,.pasos h3{font-size:1.15rem}.cajas li,.pasos li{padding-left:13px;padding-right:10px}}
 @media(min-width:900px){footer{padding-bottom:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 @media(prefers-reduced-transparency:reduce){:root{--nivel:1}}
