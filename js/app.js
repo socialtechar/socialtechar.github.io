@@ -113,13 +113,14 @@
   addEventListener('resize', medidas); medidas(); px = tx; py = ty; requestAnimationFrame(cuadro);
 
   /* ---------- Barra ---------- */
-  var barra = $('.barra'), links = $$('.barra a'), secciones = $$('[data-tono]'), actual = null;
-  var grupo = { inicio: 'inicio', suena: 'inicio', servicios: 'servicios', trabajos: 'trabajos', pasos: 'trabajos', curso: 'dudas', dudas: 'dudas', contacto: 'contacto' };
+  var barra = $('.barra'), llamar = $('.llamar'), links = $$('.barra a'), secciones = $$('[data-tono]'), actual = null;
+  var grupo = { inicio: 'inicio', suena: 'inicio', servicios: 'servicios', trabajos: 'trabajos', pasos: 'trabajos', dudas: 'dudas', contacto: 'contacto', curso: 'contacto' };
   function gotaEn(caja, el) { caja.style.setProperty('--x', el.offsetLeft + 'px'); caja.style.setProperty('--y', el.offsetTop + 'px'); caja.style.setProperty('--w', el.offsetWidth + 'px'); }
   function revisar() {
     var b = barra.getBoundingClientRect(), y = b.top + b.height / 2, medio = innerHeight * 0.45, id = 'inicio', tono = 'claro';
     secciones.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) tono = s.getAttribute('data-tono'); if (r.top <= medio && grupo[s.id]) id = grupo[s.id]; });
     barra.classList.toggle('oscura', tono === 'negro');
+    if (llamar) { llamar.classList.toggle('papel', tono === 'naranja'); llamar.classList.toggle('clara', tono === 'negro'); llamar.classList.toggle('fuera', id === 'contacto'); }
     if (id !== actual) { actual = id; links.forEach(function (a) { if (a.getAttribute('data-sec') === id) { a.setAttribute('aria-current', 'true'); gotaEn(barra, a); } else a.removeAttribute('aria-current'); }); }
   }
   var pend = false;
