@@ -7,14 +7,13 @@
   function limite(n, a, b) { return Math.max(a, Math.min(b, n)); }
   function crear(tag, atr) { var e = d.createElementNS(NS, tag); Object.keys(atr).forEach(function (k) { e.setAttribute(k, atr[k]); }); return e; }
 
-  /* ---------- Publicaciones de la portada y de la tira ---------- */
+  /* ---------- Publicaciones de la tira ---------- */
   function foto(n, alt) {
     var i = new Image(560, 700);
     i.src = 'img/post-' + (n < 10 ? '0' : '') + n + '.webp'; i.alt = alt; i.decoding = 'async'; i.draggable = false;
     return i;
   }
-  var muro = $('.muro'), tira = $('.tira'), n;
-  for (n = 1; n <= 20; n++) muro.appendChild(foto(n, ''));
+  var tira = $('.tira');
   [14, 3, 9, 12, 7, 18, 1, 15, 5, 16, 11, 6].forEach(function (x, i) {
     var f = foto(x, 'Publicación de Social Tech, ' + (i + 1) + ' de 12'); f.loading = 'lazy'; tira.appendChild(f);
   });
@@ -88,13 +87,13 @@
   function medidas() {
     var w = inicio.offsetWidth, h = inicio.offsetHeight, t = gota.offsetWidth;
     if (copia) { copia.style.width = w + 'px'; copia.style.height = h + 'px'; }
-    if (!tocada) { if (w > 899) { tx = w * 0.66 - t / 2; ty = h * 0.4 - t / 2; } else { tx = w * 0.6 - t / 2; ty = h * 0.19 - t / 2; } px = px || tx; py = py || ty; }
+    if (!tocada) { if (w > 899) { tx = w * 0.89 - t / 2; ty = h * 0.64 - t / 2; } else { tx = w * 0.8 - t / 2; ty = h * 0.7 - t / 2; } px = px || tx; py = py || ty; }
     tx = limite(tx, 0, w - t); ty = limite(ty, 0, h - t);
   }
   function cuadro(ms) {
     if (visible) {
       var ox = 0, oy = 0;
-      if (!tocada && !quieto) { ox = Math.sin(ms / 2600) * Math.min(150, innerWidth * 0.13); oy = Math.cos(ms / 3400) * 62; }
+      if (!tocada && !quieto) { ox = Math.sin(ms / 2600) * Math.min(70, innerWidth * 0.07); oy = Math.cos(ms / 3400) * 40; }
       vx = (vx + (tx + ox - px) * 0.085) * 0.74; vy = (vy + (ty + oy - py) * 0.085) * 0.74; px += vx; py += vy;
       var v = Math.min(Math.sqrt(vx * vx + vy * vy) / 130, 0.16), a = Math.atan2(vy, vx);
       gota.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + a.toFixed(3) + 'rad) scale(' + (1 + v).toFixed(3) + ',' + (1 - v).toFixed(3) + ') rotate(' + (-a).toFixed(3) + 'rad)';
