@@ -85,6 +85,7 @@
   var copia = null, Z = 1.3;
   if (!conLente) { copia = pared.cloneNode(true); clon.appendChild(copia); }
   function medidas() {
+    var tx0 = $('.inicio-texto'); inicio.style.setProperty('--texto', (tx0.offsetTop + tx0.offsetHeight) + 'px');
     var w = inicio.offsetWidth, h = inicio.offsetHeight, t = gota.offsetWidth;
     if (copia) { copia.style.width = w + 'px'; copia.style.height = h + 'px'; }
     if (!tocada) { if (w > 899) { tx = w * 0.89 - t / 2; ty = h * 0.64 - t / 2; } else { tx = w * 0.8 - t / 2; ty = h * 0.7 - t / 2; } px = px || tx; py = py || ty; }
@@ -109,7 +110,7 @@
     e.preventDefault(); tocada = true; tx += m[0]; ty += m[1]; medidas();
   });
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(inicio);
-  addEventListener('resize', medidas); medidas(); px = tx; py = ty; requestAnimationFrame(cuadro);
+  addEventListener('resize', medidas); if (d.fonts) d.fonts.ready.then(medidas); medidas(); px = tx; py = ty; requestAnimationFrame(cuadro);
 
   /* ---------- Barra ---------- */
   var barra = $('.barra'), llamar = $('.llamar'), links = $$('.barra a'), secciones = $$('[data-tono]'), actual = null;
