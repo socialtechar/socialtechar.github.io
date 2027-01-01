@@ -139,6 +139,8 @@
   function acomodar() { actual = null; revisar(); gotaEn(selector, $('.selector [aria-selected=true]')); }
   addEventListener('resize', acomodar); acomodar(); if (d.fonts) d.fonts.ready.then(acomodar);
 
+  if (innerWidth > 899) $$('.incluye').forEach(function (x) { x.open = true; });
+
   /* ---------- Videos ---------- */
   var video = $('#reel'), tel = $('.telefono'), boton = $('#ver'), REELS = ['sobrino', 'vidrieras', 'plato', 'clientes'];
   function tocar() { var p = video.play(); if (p) p.catch(function () {}); }
@@ -170,7 +172,7 @@
     if (Date.now() - ultimo < 3000) { error.textContent = 'Esperá unos segundos y probá de nuevo.'; return; }
     ultimo = Date.now();
     var texto = '¡Hola, Social Tech! Soy ' + nombre + (negocio ? ', de ' + negocio : '') + '.\n' +
-      (tema === 'CURSO' ? 'Avisenme cuando abra el curso.' : tema === 'ORIENTACIÓN' ? 'Quiero que me orienten.' : 'Quiero consultar por ' + tema + '.') + (mensaje ? '\n\n' + mensaje : '');
+      (tema === 'CURSO' ? 'Avísenme cuando abra el curso.' : tema === 'ORIENTACIÓN' ? 'Quiero que me orienten.' : 'Quiero consultar por ' + tema + '.') + (mensaje ? '\n\n' + mensaje : '');
     $('#copia').value = texto;
     var abrir = $('#abrir'), info = $('#listo-texto');
     form.hidden = true; listo.hidden = false; listo.focus();
