@@ -164,7 +164,7 @@
   $$('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { var p = a.getAttribute('data-plan'); if (TEMAS.indexOf(p) >= 0) form.elements.tema.value = p; listo.hidden = true; form.hidden = false; }); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var por = e.submitter && e.submitter.value === 'mail' ? 'mail' : 'instagram', c = form.elements;
+    var por = e.submitter ? e.submitter.value : 'whatsapp', c = form.elements;
     var nombre = limpiar(c.nombre.value, 60), negocio = limpiar(c.negocio.value, 80), mensaje = limpiar(c.mensaje.value, 500);
     var tema = TEMAS.indexOf(c.tema.value) >= 0 ? c.tema.value : TEMAS[0];
     c.nombre.removeAttribute('aria-invalid'); error.textContent = '';
@@ -179,6 +179,9 @@
     if (por === 'mail') {
       abrir.href = 'mailto:socialtech.ar@gmail.com?subject=' + encodeURIComponent('Consulta desde la web: ' + tema) + '&body=' + encodeURIComponent(texto);
       abrir.removeAttribute('target'); abrir.textContent = 'Abrir mi mail'; info.textContent = 'Abrí tu mail: ya va con el texto cargado. Solo falta enviarlo.';
+    } else if (por === 'whatsapp') {
+      abrir.href = 'https://wa.me/5491173134906?text=' + encodeURIComponent(texto); abrir.target = '_blank';
+      abrir.textContent = 'Abrir WhatsApp'; info.textContent = 'Abrí WhatsApp: ya va con el texto cargado. Solo falta enviarlo.';
     } else {
       abrir.href = 'https://ig.me/m/socialtech.ar'; abrir.target = '_blank'; abrir.textContent = 'Abrir Instagram';
       info.textContent = 'Copiá el texto de abajo, abrí Instagram y pegalo en el chat.';
